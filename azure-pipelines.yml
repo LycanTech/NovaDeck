@@ -1,15 +1,15 @@
 trigger:
   branches:
     include:
-      - master 
+      - master
 
 pr:
   branches:
     include:
-      - main
+      - master
 
 pool:
-  name: 'Self-Hosted-Pool'   # must match the pool name from step 1
+  name: 'ChikwexAgent'
 
 variables:
   - group: NovaDeck-Build-Vars

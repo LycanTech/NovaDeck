@@ -49,3 +49,6 @@ dotnet build --configuration Release
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for the Azure DevOps build pipeline
 setup (self-hosted agent, variable group, triggers, branch policies).
+
+
+By Yours Truly, ChikweX

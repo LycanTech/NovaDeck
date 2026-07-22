@@ -1,0 +1,16 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(Shared.MainLayout)" />
+        <FocusOnNavigate RouteData="@routeData" Selector="h1" />
+    </Found>
+    <NotFound>
+        <LayoutView Layout="@typeof(Shared.MainLayout)">
+            <div class="nd-empty-state">
+                <p class="nd-empty-emoji">🛸</p>
+                <h1>Page not found</h1>
+                <p>Nothing docked at this address.</p>
+                <a class="nd-btn nd-btn-primary" href="/">Back to dashboard</a>
+            </div>
+        </LayoutView>
+    </NotFound>
+</Router>

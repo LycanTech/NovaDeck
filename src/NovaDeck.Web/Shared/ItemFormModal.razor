@@ -1,0 +1,80 @@
+@if (IsVisible && Model is not null)
+{
+    <div class="nd-modal-backdrop" @onclick="Close">
+        <div class="nd-modal" @onclick:stopPropagation="true">
+            <h2>@(IsEditing ? "Edit item" : "Add item")</h2>
+
+            <EditForm Model="Model" OnValidSubmit="Save">
+                <div class="nd-field">
+                    <label>Name</label>
+                    <InputText @bind-Value="Model.Name" placeholder="e.g. Astro Bot" />
+                </div>
+
+                <div class="nd-field-row">
+                    <div class="nd-field">
+                        <label>Type</label>
+                        <InputSelect @bind-Value="Model.Type">
+                            @foreach (var type in Enum.GetValues<ItemType>())
+                            {
+                                <option value="@type">@type</option>
+                            }
+                        </InputSelect>
+                    </div>
+                    <div class="nd-field">
+                        <label>Platform</label>
+                        <InputSelect @bind-Value="Model.Platform">
+                            @foreach (var platform in Enum.GetValues<Platform>())
+                            {
+                                <option value="@platform">@platform</option>
+                            }
+                        </InputSelect>
+                    </div>
+                </div>
+
+                <div class="nd-field-row">
+                    <div class="nd-field">
+                        <label>Release year</label>
+                        <InputNumber @bind-Value="Model.ReleaseYear" />
+                    </div>
+                    <div class="nd-field">
+                        <label>Price (USD)</label>
+                        <InputNumber @bind-Value="Model.Price" />
+                    </div>
+                </div>
+
+                <div class="nd-field">
+                    <label>Rating (0-10)</label>
+                    <InputNumber @bind-Value="Model.Rating" />
+                </div>
+
+                <div class="nd-field">
+                    <label>Notes</label>
+                    <InputTextArea @bind-Value="Model.Notes" placeholder="Optional" />
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(ErrorMessage))
+                {
+                    <span class="nd-validation-message">@ErrorMessage</span>
+                }
+
+                <div class="nd-modal-actions">
+                    <button type="button" class="nd-btn nd-btn-ghost" @onclick="Close">Cancel</button>
+                    <button type="submit" class="nd-btn nd-btn-primary">Save</button>
+                </div>
+            </EditForm>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public bool IsVisible { get; set; }
+    [Parameter] public LibraryItem? Model { get; set; }
+    [Parameter] public bool IsEditing { get; set; }
+    [Parameter] public string? ErrorMessage { get; set; }
+    [Parameter] public EventCallback<LibraryItem> OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private Task Save() => OnSave.InvokeAsync(Model);
+
+    private Task Close() => OnCancel.InvokeAsync();
+}

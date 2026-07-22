@@ -1,0 +1,533 @@
+/* =========================================================
+   NovaDeck theme — Apple-style calm/glass + PlayStation-style
+   dark neon accents.
+   ========================================================= */
+
+:root {
+    --bg-void: #05060a;
+    --bg-deep: #0b1020;
+    --bg-mid: #0e1630;
+
+    --glass-bg: rgba(255, 255, 255, 0.06);
+    --glass-bg-strong: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.12);
+
+    --text-primary: #f5f5f7;
+    --text-secondary: rgba(245, 245, 247, 0.62);
+    --text-tertiary: rgba(245, 245, 247, 0.4);
+
+    --ps-blue: #2e6bff;
+    --ps-purple: #9147ff;
+    --ps-cyan: #34d3ff;
+
+    --accent-gradient: linear-gradient(135deg, var(--ps-blue), var(--ps-purple));
+    --accent-gradient-soft: linear-gradient(135deg, rgba(46, 107, 255, 0.18), rgba(145, 71, 255, 0.18));
+
+    --ps-triangle: #3ddc97;
+    --ps-circle: #ff5c7a;
+    --ps-cross: #5aa9ff;
+    --ps-square: #ff7ad9;
+
+    --radius-lg: 24px;
+    --radius-md: 16px;
+    --radius-sm: 10px;
+
+    --shadow-glow: 0 20px 60px rgba(46, 107, 255, 0.15), 0 8px 24px rgba(0, 0, 0, 0.4);
+
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+    background: radial-gradient(circle at 15% -10%, rgba(145, 71, 255, 0.25), transparent 45%),
+                radial-gradient(circle at 85% 0%, rgba(46, 107, 255, 0.2), transparent 40%),
+                linear-gradient(160deg, var(--bg-void) 0%, var(--bg-deep) 45%, var(--bg-mid) 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+h1, h2, h3, h4 {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+p {
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* ---------- Shell / layout ---------- */
+
+.nd-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.nd-main {
+    flex: 1;
+    max-width: 1080px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+.nd-footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-tertiary);
+    font-size: 13px;
+}
+
+.nd-footer-dot {
+    margin: 0 8px;
+}
+
+/* ---------- Nav ---------- */
+
+.nd-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 16px 32px;
+    background: rgba(8, 10, 20, 0.55);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid var(--glass-border);
+    overflow: hidden;
+}
+
+.nd-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 18px;
+    z-index: 1;
+}
+
+.nd-nav-logo {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 20px;
+}
+
+.nd-nav-links {
+    display: flex;
+    gap: 8px;
+    z-index: 1;
+}
+
+.nd-nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 550;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nd-nav-link:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+}
+
+.nd-nav-link.active {
+    background: var(--accent-gradient-soft);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
+}
+
+.nd-nav-glyph {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.nd-nav-glyphs {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    gap: 18px;
+    opacity: 0.18;
+    font-size: 22px;
+    pointer-events: none;
+}
+
+.glyph-triangle { color: var(--ps-triangle); }
+.glyph-circle { color: var(--ps-circle); }
+.glyph-cross { color: var(--ps-cross); }
+.glyph-square { color: var(--ps-square); }
+
+/* ---------- Hero ---------- */
+
+.nd-hero {
+    padding: 48px 8px 32px;
+}
+
+.nd-hero-eyebrow {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ps-cyan);
+    margin-bottom: 12px;
+}
+
+.nd-hero h1 {
+    font-size: 44px;
+    background: linear-gradient(135deg, #ffffff 20%, var(--ps-cyan) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nd-hero p {
+    max-width: 520px;
+    margin-top: 12px;
+    font-size: 16px;
+}
+
+/* ---------- Glass cards / panels ---------- */
+
+.nd-panel {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: var(--shadow-glow);
+}
+
+.nd-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin: 24px 0 40px;
+}
+
+.nd-stat-tile {
+    padding: 20px;
+    border-radius: var(--radius-md);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nd-stat-tile:hover {
+    transform: translateY(-2px);
+    background: var(--glass-bg-strong);
+}
+
+.nd-stat-value {
+    font-size: 28px;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.nd-stat-label {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.nd-section-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+/* ---------- Platform chips ---------- */
+
+.nd-chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.nd-chip {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-secondary);
+}
+
+.nd-chip-PlayStation { border-color: rgba(46, 107, 255, 0.5); color: #8fb4ff; }
+.nd-chip-Apple { border-color: rgba(245, 245, 247, 0.35); color: #f5f5f7; }
+.nd-chip-Xbox { border-color: rgba(61, 220, 151, 0.5); color: #7be8bb; }
+.nd-chip-Nintendo { border-color: rgba(255, 92, 122, 0.5); color: #ff9db0; }
+.nd-chip-PC { border-color: rgba(145, 71, 255, 0.5); color: #c6a6ff; }
+.nd-chip-Other { border-color: rgba(255, 255, 255, 0.2); color: var(--text-secondary); }
+
+/* ---------- Library grid / item cards ---------- */
+
+.nd-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.nd-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.nd-card {
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.nd-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: var(--shadow-glow);
+}
+
+.nd-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nd-card-title {
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.nd-card-meta {
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+.nd-badge {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.nd-badge-Game { background: rgba(52, 211, 255, 0.15); color: var(--ps-cyan); }
+.nd-badge-Device { background: rgba(255, 122, 217, 0.15); color: var(--ps-square); }
+
+.nd-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--glass-border);
+}
+
+.nd-price {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.nd-rating {
+    color: #ffd166;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.nd-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* ---------- Buttons ---------- */
+
+.nd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nd-btn:hover {
+    transform: translateY(-1px);
+    background: var(--glass-bg-strong);
+}
+
+.nd-btn:active {
+    transform: translateY(0);
+}
+
+.nd-btn-primary {
+    background: var(--accent-gradient);
+    border: none;
+    box-shadow: 0 8px 24px rgba(46, 107, 255, 0.35);
+}
+
+.nd-btn-primary:hover {
+    box-shadow: 0 10px 30px rgba(145, 71, 255, 0.45);
+}
+
+.nd-btn-ghost {
+    background: transparent;
+}
+
+.nd-btn-danger {
+    background: rgba(255, 92, 122, 0.12);
+    border-color: rgba(255, 92, 122, 0.35);
+    color: #ff9db0;
+}
+
+.nd-btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+/* ---------- Forms / modal ---------- */
+
+.nd-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 4, 10, 0.7);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    padding: 24px;
+}
+
+.nd-modal {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, rgba(20, 24, 40, 0.95), rgba(10, 12, 24, 0.95));
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+
+.nd-modal h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.nd-field {
+    margin-bottom: 16px;
+}
+
+.nd-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.nd-field input,
+.nd-field select,
+.nd-field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.nd-field input:focus,
+.nd-field select:focus,
+.nd-field textarea:focus {
+    outline: none;
+    border-color: var(--ps-blue);
+    box-shadow: 0 0 0 3px rgba(46, 107, 255, 0.25);
+}
+
+.nd-field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.nd-validation-message {
+    color: var(--ps-circle);
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+}
+
+.nd-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+/* ---------- Empty state ---------- */
+
+.nd-empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.nd-empty-emoji {
+    font-size: 48px;
+    margin-bottom: 12px;
+}
+
+.nd-empty-state .nd-btn {
+    margin-top: 20px;
+}

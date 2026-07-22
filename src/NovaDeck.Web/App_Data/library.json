@@ -1,0 +1,68 @@
+[
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000001",
+    "Name": "PlayStation 5 Pro",
+    "Type": "Device",
+    "Platform": "PlayStation",
+    "ReleaseYear": 2024,
+    "Price": 699.99,
+    "Rating": 9.2,
+    "Notes": "Main console, docked next to the TV.",
+    "AddedOn": "2026-01-10T12:00:00Z"
+  },
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000002",
+    "Name": "God of War Ragnarok",
+    "Type": "Game",
+    "Platform": "PlayStation",
+    "ReleaseYear": 2022,
+    "Price": 49.99,
+    "Rating": 9.6,
+    "Notes": "Replayed on New Game Plus.",
+    "AddedOn": "2026-02-02T12:00:00Z"
+  },
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000003",
+    "Name": "MacBook Pro 16\" M3 Max",
+    "Type": "Device",
+    "Platform": "Apple",
+    "ReleaseYear": 2023,
+    "Price": 3499.00,
+    "Rating": 9.4,
+    "Notes": "Primary dev machine.",
+    "AddedOn": "2026-03-15T12:00:00Z"
+  },
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000004",
+    "Name": "iPhone 15 Pro",
+    "Type": "Device",
+    "Platform": "Apple",
+    "ReleaseYear": 2023,
+    "Price": 999.00,
+    "Rating": 8.9,
+    "Notes": null,
+    "AddedOn": "2026-04-01T12:00:00Z"
+  },
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000005",
+    "Name": "Spider-Man 2",
+    "Type": "Game",
+    "Platform": "PlayStation",
+    "ReleaseYear": 2023,
+    "Price": 69.99,
+    "Rating": 9.0,
+    "Notes": "Platinum trophy earned.",
+    "AddedOn": "2026-05-20T12:00:00Z"
+  },
+  {
+    "Id": "8b6a0b8a-1e3d-4b7a-9c1a-000000000006",
+    "Name": "Apple Vision Pro",
+    "Type": "Device",
+    "Platform": "Apple",
+    "ReleaseYear": 2024,
+    "Price": 3499.00,
+    "Rating": 8.2,
+    "Notes": "Still exploring use cases.",
+    "AddedOn": "2026-06-11T12:00:00Z"
+  }
+]

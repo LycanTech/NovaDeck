@@ -1,0 +1,77 @@
+@page "/"
+@inject ILibraryService LibraryService
+
+<section class="nd-hero">
+    <span class="nd-hero-eyebrow">Nova Deck</span>
+    <h1>Your games and devices, docked in one place.</h1>
+    <p>A calm, Apple-inspired dashboard with a PlayStation-dark soul — track everything in your collection, see it at a glance.</p>
+</section>
+
+@if (_stats is null)
+{
+    <p>Loading dashboard&hellip;</p>
+}
+else
+{
+    <div class="nd-stats-grid">
+        <div class="nd-stat-tile">
+            <div class="nd-stat-value">@_stats.TotalItems</div>
+            <div class="nd-stat-label">Items tracked</div>
+        </div>
+        <div class="nd-stat-tile">
+            <div class="nd-stat-value">@_stats.TotalValue.ToString("C")</div>
+            <div class="nd-stat-label">Collection value</div>
+        </div>
+        <div class="nd-stat-tile">
+            <div class="nd-stat-value">@_stats.AverageRating.ToString("0.0")</div>
+            <div class="nd-stat-label">Average rating</div>
+        </div>
+        <div class="nd-stat-tile">
+            <div class="nd-stat-value">@_stats.CountByPlatform.Count</div>
+            <div class="nd-stat-label">Platforms</div>
+        </div>
+    </div>
+
+    @if (_stats.CountByPlatform.Count > 0)
+    {
+        <div class="nd-chip-row">
+            @foreach (var platform in _stats.CountByPlatform.OrderByDescending(p => p.Value))
+            {
+                <span class="nd-chip nd-chip-@platform.Key">@platform.Key &middot; @platform.Value</span>
+            }
+        </div>
+    }
+
+    <h2 class="nd-section-title">Recently added</h2>
+
+    @if (_recentItems.Count == 0)
+    {
+        <div class="nd-empty-state nd-panel">
+            <p class="nd-empty-emoji">🎮</p>
+            <h2>Your deck is empty</h2>
+            <p>Head over to the Library to add your first game or device.</p>
+            <a class="nd-btn nd-btn-primary" href="/library">Go to Library</a>
+        </div>
+    }
+    else
+    {
+        <div class="nd-grid">
+            @foreach (var item in _recentItems)
+            {
+                <ItemCard Item="item" ShowActions="false" />
+            }
+        </div>
+    }
+}
+
+@code {
+    private LibraryStats? _stats;
+    private List<LibraryItem> _recentItems = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _stats = await LibraryService.GetStatsAsync();
+        var all = await LibraryService.GetAllAsync();
+        _recentItems = all.Take(6).ToList();
+    }
+}

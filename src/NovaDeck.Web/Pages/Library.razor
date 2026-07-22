@@ -1,0 +1,125 @@
+@page "/library"
+@inject ILibraryService LibraryService
+
+<div class="nd-toolbar">
+    <div>
+        <h1>Library</h1>
+        <p>Every game and device in your collection.</p>
+    </div>
+    <button class="nd-btn nd-btn-primary" @onclick="OpenAddModal">+ Add item</button>
+</div>
+
+@if (_items is null)
+{
+    <p>Loading&hellip;</p>
+}
+else if (_items.Count == 0)
+{
+    <div class="nd-empty-state nd-panel">
+        <p class="nd-empty-emoji">📦</p>
+        <h2>Nothing here yet</h2>
+        <p>Add your first game or device to get started.</p>
+        <button class="nd-btn nd-btn-primary" @onclick="OpenAddModal">+ Add item</button>
+    </div>
+}
+else
+{
+    <div class="nd-grid">
+        @foreach (var item in _items)
+        {
+            <ItemCard Item="item" OnEdit="OpenEditModal" OnDelete="DeleteItem" />
+        }
+    </div>
+}
+
+<ItemFormModal IsVisible="_isModalVisible"
+               Model="_editingItem"
+               IsEditing="_isEditing"
+               ErrorMessage="_errorMessage"
+               OnSave="SaveItem"
+               OnCancel="CloseModal" />
+
+@code {
+    private List<LibraryItem>? _items;
+    private LibraryItem? _editingItem;
+    private bool _isModalVisible;
+    private bool _isEditing;
+    private string? _errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await RefreshAsync();
+    }
+
+    private async Task RefreshAsync()
+    {
+        var all = await LibraryService.GetAllAsync();
+        _items = all.ToList();
+    }
+
+    private void OpenAddModal()
+    {
+        _editingItem = new LibraryItem
+        {
+            ReleaseYear = DateTime.UtcNow.Year,
+            Rating = 8
+        };
+        _isEditing = false;
+        _errorMessage = null;
+        _isModalVisible = true;
+    }
+
+    private void OpenEditModal(LibraryItem item)
+    {
+        _editingItem = new LibraryItem
+        {
+            Id = item.Id,
+            Name = item.Name,
+            Type = item.Type,
+            Platform = item.Platform,
+            ReleaseYear = item.ReleaseYear,
+            Price = item.Price,
+            Rating = item.Rating,
+            Notes = item.Notes,
+            AddedOn = item.AddedOn
+        };
+        _isEditing = true;
+        _errorMessage = null;
+        _isModalVisible = true;
+    }
+
+    private async Task SaveItem(LibraryItem item)
+    {
+        try
+        {
+            if (_isEditing)
+            {
+                await LibraryService.UpdateAsync(item);
+            }
+            else
+            {
+                await LibraryService.AddAsync(item);
+            }
+
+            _isModalVisible = false;
+            _errorMessage = null;
+            await RefreshAsync();
+        }
+        catch (ArgumentException ex)
+        {
+            _errorMessage = ex.Message;
+        }
+    }
+
+    private async Task DeleteItem(LibraryItem item)
+    {
+        await LibraryService.DeleteAsync(item.Id);
+        await RefreshAsync();
+    }
+
+    private void CloseModal()
+    {
+        _isModalVisible = false;
+        _errorMessage = null;
+    }
+}

@@ -1,0 +1,94 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {
+      "NovaDeck.Core/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/NovaDeck.Core.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/NovaDeck.Core.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NovaDeck.Core/1.0.0": {
+      "type": "project",
+      "path": "../NovaDeck.Core/NovaDeck.Core.csproj",
+      "msbuildProject": "../NovaDeck.Core/NovaDeck.Core.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "NovaDeck.Core >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\Chikwe Azinge\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\NovaDeck.Web.csproj",
+      "projectName": "NovaDeck.Web",
+      "projectPath": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\NovaDeck.Web.csproj",
+      "packagesPath": "C:\\Users\\Chikwe Azinge\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\Chikwe Azinge\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {
+            "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Core\\NovaDeck.Core.csproj": {
+              "projectPath": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Core\\NovaDeck.Core.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      }
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.AspNetCore.App": {
+            "privateAssets": "none"
+          },
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.423/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

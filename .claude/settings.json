@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Get-ChildItem -Path 'C:\\\\Users\\\\Chikwe Azinge' -Recurse -Depth 3 -Filter 'config.cmd' -ErrorAction SilentlyContinue | Select-Object FullName\")",
+      "Bash(powershell -Command \"Get-ChildItem -Path 'C:\\\\Users\\\\Chikwe Azinge\\\\Desktop' | Select-Object Name, LastWriteTime\")",
+      "Read(//c/Users/Chikwe Azinge/Desktop/**)",
+      "Bash(git commit *)"
+    ]
+  }
+}

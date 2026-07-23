@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "NovaDeck.Web/1.0.0": {
+        "dependencies": {
+          "NovaDeck.Core": "1.0.0"
+        },
+        "runtime": {
+          "NovaDeck.Web.dll": {}
+        }
+      },
+      "NovaDeck.Core/1.0.0": {
+        "runtime": {
+          "NovaDeck.Core.dll": {
+            "assemblyVersion": "1.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "NovaDeck.Web/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "NovaDeck.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

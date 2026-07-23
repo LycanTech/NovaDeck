@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "d3YaHFpA4OjzoFlEWbiYdl6xt1FdipFUx+rrRlOIsx0=",
+  "Source": "NovaDeck.Web",
+  "BasePath": "_content/NovaDeck.Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "NovaDeck.Web\\wwwroot",
+      "Source": "NovaDeck.Web",
+      "ContentRoot": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\wwwroot\\",
+      "BasePath": "_content/NovaDeck.Web",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\wwwroot\\css\\app.css",
+      "SourceId": "NovaDeck.Web",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Chikwe Azinge\\Desktop\\ChikweXApp\\NovaDeck\\src\\NovaDeck.Web\\wwwroot\\",
+      "BasePath": "_content/NovaDeck.Web",
+      "RelativePath": "css/app.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\app.css"
+    }
+  ]
+}

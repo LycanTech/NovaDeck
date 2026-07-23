@@ -1,0 +1,12 @@
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\bin\Debug\net8.0\NovaDeck.Core.deps.json
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\bin\Debug\net8.0\NovaDeck.Core.dll
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\bin\Debug\net8.0\NovaDeck.Core.pdb
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.AssemblyInfoInputs.cache
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.AssemblyInfo.cs
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.csproj.CoreCompileInputs.cache
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.sourcelink.json
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.dll
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\refint\NovaDeck.Core.dll
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\NovaDeck.Core.pdb
+C:\Users\Chikwe Azinge\Desktop\ChikweXApp\NovaDeck\src\NovaDeck.Core\obj\Debug\net8.0\ref\NovaDeck.Core.dll
